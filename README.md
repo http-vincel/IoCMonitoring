@@ -46,4 +46,91 @@ This software is provided "as is", without warranty of any kind.
 http-vincel
 
 
+## Usage/Examples
+
+```cpp
+// Read Function
+void Read(vector<Server>& list, int& speed)
+{
+    ifstream File("IoC.txt");
+    
+    string line;
+    if (File.is_open())
+    {
+        while (getline(File, line))
+        {
+            int pos = line.find(",");
+            string nameStr = line.substr(0, pos);
+            string ipStr = line.substr(pos + 1);
+            
+            Sleep(speed);
+            cout << "[+] Read: " << nameStr << ": (" << ipStr << ") " << endl;
+            
+            Server s = {nameStr, ipStr};
+            list.push_back(s);
+        }
+        File.close();
+    } else
+    {
+        cout << "[!] Error" << endl;
+    }
+}
+```
+
+
+
+```cpp
+// Controll Function
+void Controll(vector<Server>& list, vector<Blacklist>& blacklists)
+{
+    HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+    ofstream CreateReport("report.txt", ios::app);
+    for (auto& s : list)
+    {
+        for (auto& b : blacklists)
+        {
+            if (s.ip == b.ip_b)
+            {
+                SetConsoleTextAttribute(hConsole, 12);
+                cout << "[!] WARNING:";
+                SetConsoleTextAttribute(hConsole, 7);
+                cout << " IP Banned " << b.ip_b << " Type: " << b.type << endl;
+                
+                if (CreateReport.is_open())
+                {
+                    CreateReport << "[!] WARNING: IP Banned " << b.ip_b << " Type: " << b.type << endl;
+                }
+            }
+        }
+    }
+}
+```
+
+
+
+```cpp
+// Blacklist Function
+void ReadBlacklist(vector<Blacklist>& blacklist)
+{
+    ifstream BlackList("blacklist.txt");
+    string line;
+    
+    if (BlackList.is_open())
+    {
+        while (getline(BlackList, line))
+        {
+            
+            int pos = line.find(",");
+            string ipStr = line.substr(0, pos);
+            string typeStr = line.substr(pos + 1);
+            
+            Blacklist list = {ipStr, typeStr};
+            blacklist.push_back(list);
+        }
+        BlackList.close();
+    }
+}
+```
+
+
 
