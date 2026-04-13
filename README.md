@@ -42,11 +42,28 @@ Use responsibly and in compliance with applicable laws.
 This software is provided "as is", without warranty of any kind.
 
 
+## How to run
+1. Run C++ program to generate `report.txt`
+2. Double click `server.bat`
+3. Open dashboard in browser
+
+
 ## 🧠 Author
 http-vincel
 
 
 ## Usage/Examples
+```bash
+@echo off
+cd /d %~dp0
+
+echo Starting IoC Dashboard...
+start "" python -m http.server 8000
+timeout /t 2 >nul
+start "" http://localhost:8000/index.html
+```
+
+
 
 ```cpp
 // Read Function
